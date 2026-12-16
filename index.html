@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Quotes</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px 20px 90px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #14213d;
+      color: #fff;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    h1 { color: #fca311; font-size: 26px; }
+    #quote { font-size: 26px; line-height: 1.5; min-height: 120px; }
+    button {
+      width: 220px;
+      margin: 8px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 18px;
+      background: #fca311;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Daily Quotes</h1>
+  <p id="quote">Tap the button to get a quote</p>
+  <button onclick="newQuote()">New Quote</button>
+  <button id="copy" onclick="copyQuote()">Copy</button>
+
+  <script>
+    const quotes = [
+      "Actions speak louder than words.",
+      "Practice makes perfect.",
+      "Where there is a will, there is a way.",
+      "Better late than never.",
+      "Rome was not built in a day.",
+      "Knowledge is power.",
+      "Honesty is the best policy.",
+      "Fortune favors the bold.",
+      "Well begun is half done.",
+      "No pain, no gain."
+    ];
+    let last = -1;
+
+    function newQuote() {
+      let i;
+      do {
+        i = Math.floor(Math.random() * quotes.length);
+      } while (i === last);
+      last = i;
+      document.getElementById("quote").textContent = quotes[i];
+      document.getElementById("copy").textContent = "Copy";
+    }
+
+    function copyQuote() {
+      if (last === -1) return;
+      const area = document.createElement("textarea");
+      area.value = quotes[last];
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      document.getElementById("copy").textContent = ok ? "Copied!" : "Copy failed";
+    }
+  </script>
+</body>
+</html>
